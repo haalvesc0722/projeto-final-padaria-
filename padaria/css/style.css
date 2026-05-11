@@ -1,0 +1,247 @@
+/* =========================
+   🎯 TOKENS (CORES)
+========================= */
+:root {
+  --cor-primaria: #ecc3c3;
+  --cor-primaria-escura: #741332;
+
+  --cor-fundo: url("../img/bg.png") no-repeat center/cover;
+  --cor-superficie: #3A241E;
+  --cor-texto: #a85a6a;
+  --cor-muted: #FF8FC7;
+  --cor-borda: #B85CA;
+
+  --raio: 14px;
+  --sombra: 0 8px 25px rgb(226, 195, 149);
+
+  --max: 1100px;
+}
+
+/* =========================
+   RESET
+========================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:'Courier New', Courier, monospace;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* =========================
+   HEADER
+========================= */
+.site-header {
+  background: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--cor-primaria);
+  text-decoration: none;
+  font-family:'Courier New', Courier, monospace;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 1.2rem;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: var(--cor-texto);
+  font-weight: 500;
+}
+
+.nav-list a:hover {
+  color: var(--cor-primaria);
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+  padding: 4rem 0;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    var(--cor-primaria),
+    var(--cor-primaria-escura)
+  
+  );
+  color: rgb(44, 28, 5);
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-family:'Courier New', Courier, monospace;
+  margin-bottom: 0.5rem;
+}
+
+.lead {
+  opacity: 0.9;
+  max-width: 500px;
+  margin: 0 auto;
+  font-family:'Courier New', Courier, monospace;
+}
+
+/* =========================
+   SEÇÕES
+========================= */
+.section {
+  padding: 3rem 0;
+}
+
+.section--alt {
+  background: var(--cor-superficie);
+  border-top: 1px solid var(--cor-borda);
+  border-bottom: 1px solid var(--cor-borda);
+font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.section h2 {
+  margin-bottom: 1.5rem;
+  color: var(--cor-primaria-escura);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/* =========================
+   CARDS (CARDÁPIO)
+========================= */
+.cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.25rem;
+  box-shadow: var(--sombra);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+  color: var(--cor-primaria);
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  font-weight: 600;
+  color: var(--cor-primaria-escura);
+}
+
+/* =========================
+   BOTÃO
+========================= */
+.btn {
+  display: inline-block;
+  background: var(--cor-primaria);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--cor-primaria-escura);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   FORM
+========================= */
+.form {
+  max-width: 500px;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: white;
+}
+
+.form input:focus,
+.form textarea:focus {
+  outline: 2px solid var(--cor-primaria);
+}
+
+/* =========================
+   FOOTER
+========================= */
+.site-footer {
+  text-align: center;
+  padding: 2rem 0;
+  background: var(--cor-primaria-escura);
+  color: white;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media (max-width: 600px) {
+  .header-inner {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .nav-list {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* =========================
+   ACESSIBILIDADE
+========================= */
+:focus-visible {
+  outline: 3px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
